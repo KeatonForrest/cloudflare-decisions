@@ -13,6 +13,11 @@ It gives a coding agent one procedure for every such decision:
 6. Prototype the awkward part.
 7. Record the decision, with sources and the date checked.
 
+## Example
+
+[A home machine sending records to a Workers app](examples/home-hub-to-worker.md): one
+real decision, step by step, including the parts that were not done.
+
 ## Install
 
 With the [skills CLI](https://github.com/vercel-labs/skills):

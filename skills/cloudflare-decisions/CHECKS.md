@@ -42,8 +42,11 @@ when a decision rests on one.
 - **Rule:** prefer the machine sending outbound to a Worker endpoint; it needs no inbound
   path and works with a machine that is often off. A Tunnel plus a Workers VPC Service
   binding (one host and port per binding) lets the Worker call in, but only while the
-  machine is on, and Workers VPC is in beta: check its status first.
-- **Sources:** ch. 22; https://developers.cloudflare.com/workers-vpc/
+  machine is on, and Workers VPC is in beta: check its status first. Cloudflare's baseline
+  for a tunnel is a `cloudflared` replica on two dedicated hosts, each with 4 GB RAM and 4
+  CPU cores; a single small machine gives no redundancy.
+- **Sources:** ch. 22; https://developers.cloudflare.com/workers-vpc/;
+  https://developers.cloudflare.com/tunnel/platform/system-requirements/
 
 ## A proposal is separate from permission
 

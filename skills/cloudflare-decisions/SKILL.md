@@ -13,8 +13,8 @@ Two sources, two jobs:
 
 - **The book** "Architecting on Cloudflare" (Jamie Lord, https://architectingoncloudflare.com/)
   supplies the questions and trade-offs. It is independent and opinionated; its author's
-  employer is a Cloudflare partner (disclosed in its introduction). Fetch chapters live;
-  keep its text out of repos and out of this skill.
+  employer is a Cloudflare partner (disclosed in its introduction). Fetch chapters live as
+  full text (`/markdown/chapter-NN.md`); keep its text out of repos and out of this skill.
 - **Cloudflare's docs** (https://developers.cloudflare.com/) are the authority for every
   limit, price, API name and beta/GA status. Product names in the book count as leads until
   the docs confirm them.
@@ -24,24 +24,30 @@ Two sources, two jobs:
 1. **Find the standing decision.** Read the repo's decision log and ADRs (its `AGENTS.md` or
    `CLAUDE.md` says where). A recorded decision stands until its "reconsider when" trigger
    fires. Done when you can say whether this question is new, decided, or reopened.
-2. **Read the chapters.** Pick every matching row in the chapter index and fetch
-   `https://architectingoncloudflare.com/chapter-NN` in full. Add chapter 26 for any
-   commitment the project cannot easily leave. Done when you can list the trade-offs the
-   chapter names for this choice.
+2. **Read the chapters.** Pick every matching row in the chapter index and download
+   `https://architectingoncloudflare.com/markdown/chapter-NN.md` to a scratch file (a
+   fetch tool that summarises a page hands you a summary, and the HTML page is far larger).
+   List its headings, then read every section that bears on the decision, whole. Add
+   chapter 26 for any commitment the project cannot easily leave. Done when you can list
+   the trade-offs the book names for this choice, each with its chapter and section.
 3. **Verify the facts.** List each limit, price, API name and feature status the decision
    rests on, and confirm each one in Cloudflare's docs, noting the URL and today's date. If
-   Cloudflare's own skills or docs tool are installed, use them for this. Done when every
+   Cloudflare's own skills or docs tool are installed, use them to find the page. Most doc
+   pages also serve plain text at `<page URL>/index.md`: read the exact figure there instead
+   of trusting a summary. Done when every
    fact on the list has a docs URL beside it, or is marked "unverified" in the record.
 4. **Run the checks.** Read [CHECKS.md](CHECKS.md) and apply every check whose trigger
    matches the design. Done when each matching check is either satisfied or named as an
    accepted risk.
 5. **Design it twice** when two or more services could do the job (a recurring job as Cron
-   Trigger, Queue or Workflow; state in D1 or a Durable Object). Give each option its own
-   sub-agent with that option's chapter and verified facts, then compare on limits, cost,
-   failure behaviour and how much the rest of the code must know.
+   Trigger, Queue or Workflow; state in D1 or a Durable Object). Write each option out as
+   a complete design from its own chapter and verified facts before comparing; when
+   sub-agents are available and the decision is large, give each option its own. Compare
+   on limits, cost, failure behaviour and how much the rest of the code must know.
 6. **Prototype the awkward part.** Build the largest query, the limit most likely to bite, or
    the failure path, locally, before committing. Done when the awkward part has run, with
-   its result written down.
+   its result written down. If building it needs the owner's yes first, name the experiment
+   and its pass condition in the record and mark the decision "untested".
 7. **Record it** in the repo's decision log, in your own words: the choice, the reason, the
    alternatives, chapter and docs URLs, the date checked, and the trigger that would reopen
    it. Mark it `proposed`; the project's owner accepts it.
@@ -85,5 +91,5 @@ project before step 2: it holds that project's standing choices and open questio
 | 27  | Migration Playbooks                          | Moving an existing system; coexistence and rollback                     |
 | 28  | Building on Cloudflare                       | The book's closing principles                                           |
 
-Titles checked against the book on 2026-12-04. If a chapter link fails, the site's contents
-page is the source of truth.
+Titles checked against the book on 2026-12-04. The book's own index for agents,
+https://architectingoncloudflare.com/llms.txt, is the source of truth for chapter addresses.
